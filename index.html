@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a09">
+  <meta name="description" content="Alex Morgan — scientist and engineer.">
+  <title>Alex Morgan — Personal Website</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a09;
+      --panel: #101210;
+      --text: #f1f2ed;
+      --muted: #9da39a;
+      --line: #282d28;
+      --accent: #c6ff5e;
+      --max-width: 1160px;
+      --radius: 18px;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 78% 8%, rgba(198,255,94,.075), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .container {
+      width: min(calc(100% - 48px), var(--max-width));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 20;
+      padding: 10px 14px;
+      color: var(--bg);
+      background: var(--accent);
+      border-radius: 8px;
+    }
+
+    .skip-link:focus { top: 12px; }
+
+    .topbar {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(9,10,9,.88);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      color: var(--bg);
+      background: var(--accent);
+      font: 800 13px var(--mono);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: var(--accent); }
+
+    .nav-contact {
+      color: var(--accent) !important;
+      border: 1px solid rgba(198,255,94,.38);
+      border-radius: 999px;
+      padding: 8px 13px;
+    }
+
+    .page-intro { padding-block: 72px 48px; }
+
+    .page-intro h1 {
+      margin: 0;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1;
+      letter-spacing: -.065em;
+    }
+
+    .section { padding-block: 72px; border-top: 1px solid var(--line); }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--accent);
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .09em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+
+    .section-note { max-width: 390px; margin: 0; color: var(--muted); font-size: 13px; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      align-items: start;
+      gap: 48px;
+    }
+
+    .profile-card { margin: 0; }
+
+    .profile-photo-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 40% 30%, rgba(198,255,94,.13), transparent 50%),
+        var(--panel);
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+    }
+
+    .profile-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 11px;
+      color: var(--muted);
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .profile-caption span:last-child { color: var(--accent); }
+
+    .about-content { max-width: 720px; }
+    .about-copy { color: #aeb4ac; font-size: 15px; }
+    .about-copy p:first-child { margin-top: 0; }
+
+    .focus-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+
+    .tag {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #c2c9be;
+      font: 10px var(--mono);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+
+    .filter-button {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .filter-button[aria-pressed="true"] {
+      color: var(--bg);
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .publication-list, .news-list { border-top: 1px solid var(--line); }
+
+    .publication, .news-item {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      align-items: start;
+      gap: 24px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meta {
+      padding-top: 4px;
+      color: var(--muted);
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .09em;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -.02em;
+    }
+
+    .item-detail { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+
+    .item-type {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 0 9px;
+      border: 1px solid #343a32;
+      border-radius: 999px;
+      color: #c1c7bd;
+      font: 10px var(--mono);
+      white-space: nowrap;
+    }
+
+    .item-link { color: var(--accent); text-decoration: none; }
+    .item-link:hover { text-decoration: underline; }
+
+    .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    .insight-card {
+      min-height: 225px;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .insight-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .insight-card .meta { color: var(--accent); }
+
+    .insight-card h3 {
+      margin: 27px 0 10px;
+      font-size: 21px;
+      line-height: 1.18;
+      letter-spacing: -.04em;
+    }
+
+    .insight-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .read-more { margin-top: auto; padding-top: 22px; color: var(--accent); font-size: 12px; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    .photo-card {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--text);
+      background: var(--panel);
+      text-align: left;
+      cursor: zoom-in;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform .35s ease, opacity .35s ease;
+    }
+
+    .photo-card:hover img { transform: scale(1.04); opacity: .88; }
+    .photo-caption { display: block; padding: 13px 15px 15px; }
+    .photo-caption strong { display: block; font-size: 13px; font-weight: 650; }
+    .photo-caption span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+
+    .photo-viewer {
+      width: min(900px, calc(100% - 28px));
+      max-height: 90vh;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--text);
+      background: #111311;
+    }
+
+    .photo-viewer::backdrop { background: rgba(0,0,0,.82); backdrop-filter: blur(5px); }
+
+    .photo-viewer img {
+      display: block;
+      max-width: 100%;
+      max-height: 76vh;
+      margin: auto;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .viewer-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 4px 2px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .viewer-close {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .social-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--panel);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .social-link:hover { border-color: var(--accent); }
+    .social-arrow { color: var(--accent); }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 25px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .back-top { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 780px) {
+      .nav { min-height: 64px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 12px; }
+      .about-grid { grid-template-columns: 210px 1fr; gap: 28px; }
+      .insight-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 540px) {
+      .container { width: min(calc(100% - 32px), var(--max-width)); }
+      .nav { align-items: flex-start; padding-block: 13px; }
+      .nav-links { justify-content: flex-end; flex-wrap: wrap; gap: 8px 12px; }
+      .nav-links a { font-size: 11px; }
+      .nav-contact { display: none !important; }
+      .page-intro { padding-block: 50px 36px; }
+      .section { padding-block: 54px; }
+      .section-heading { display: block; }
+      .section-note { margin-top: 14px; }
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .profile-card { max-width: 260px; }
+      .profile-photo-wrap { aspect-ratio: 1 / 1; }
+      .publication, .news-item { grid-template-columns: 1fr auto; gap: 8px 14px; }
+      .publication .meta, .news-item .meta { grid-column: 1 / -1; }
+      .publication .item-type, .news-item .item-type { grid-column: 2; grid-row: 2; }
+      .publication > div:not(.meta), .news-item > div:not(.meta) { grid-column: 1; grid-row: 2; }
+      .insight-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .insight-card { min-height: 190px; }
+      .photo-card img { aspect-ratio: 16 / 10; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">AM</span>
+        <span data-field="shortName">Alex Morgan</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#news">Updates</a>
+        <a href="#insights">Writing</a>
+        <a href="#photos">Photos</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-intro container" id="top">
+      <h1 data-field="fullName"></h1>
+    </div>
+
+    <section class="section container" id="about">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">About</span>
+          <h2>About me</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <figure class="profile-card">
+          <div class="profile-photo-wrap">
+            <img class="profile-photo" id="profilePhoto" src="" alt="">
+          </div>
+          <figcaption class="profile-caption">
+            <span data-field="fullName"></span>
+            <span>Profile</span>
+          </figcaption>
+        </figure>
+
+        <div class="about-content">
+          <div class="about-copy" id="aboutCopy"></div>
+          <div class="focus-list" id="focusList" aria-label="Areas of focus"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="work">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Work</span>
+          <h2>Selected work</h2>
+        </div>
+        <p class="section-note">Publications, conference contributions, and other work.</p>
+      </div>
+      <div class="filter-row" id="filters" aria-label="Filter work"></div>
+      <div class="publication-list" id="publications"></div>
+    </section>
+
+    <section class="section container" id="news">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Updates</span>
+          <h2>Updates &amp; engagements</h2>
+        </div>
+        <p class="section-note">Recent research and professional updates.</p>
+      </div>
+      <div class="news-list" id="newsList"></div>
+    </section>
+
+    <section class="section container" id="insights">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Writing</span>
+          <h2>Articles &amp; notes</h2>
+        </div>
+        <p class="section-note">Writing about research, engineering, and related topics.</p>
+      </div>
+      <div class="insight-grid" id="insightsGrid"></div>
+    </section>
+
+    <section class="section container" id="photos">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Photos</span>
+          <h2>Travel &amp; personal</h2>
+        </div>
+        <p class="section-note">A few moments and places beyond work.</p>
+      </div>
+      <div class="gallery-grid" id="photoGallery"></div>
+    </section>
+
+    <dialog class="photo-viewer" id="photoViewer" aria-label="Photo viewer">
+      <img id="viewerImage" src="" alt="">
+      <div class="viewer-caption">
+        <span id="viewerCaption"></span>
+        <button class="viewer-close" id="closeViewer" type="button">Close ✕</button>
+      </div>
+    </dialog>
+
+    <section class="section container" id="contact">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Contact</span>
+          <h2>Get in touch</h2>
+        </div>
+      </div>
+      <div class="social-grid" id="contactLinks"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© <span id="year"></span> <span data-field="fullName"></span></span>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+
+  <script>
+    const siteData = {
+      fullName: "Alex Morgan",
+      shortName: "Alex Morgan",
+
+      profilePhoto: {
+        src: "images/profile.jpg",
+        alt: "Portrait of Alex Morgan"
+      },
+
+      about: [
+        "I’m a scientist and engineer working on technologies that address practical problems. My work includes research, engineering, and helping develop ideas into useful projects.",
+        "I also work with teams across different fields. My interests include applied science, responsible technology, climate and energy, and building ventures."
+      ],
+
+      focus: [
+        "Applied science",
+        "Systems engineering",
+        "Responsible AI",
+        "Climate & energy",
+        "Venture building",
+        "Team leadership"
+      ],
+
+      contactLinks: [
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/your-profile" },
+        { label: "Email", href: "mailto:hello@example.com" },
+        { label: "Google Scholar", href: "https://scholar.google.com/" }
+      ],
+
+      publications: [
+        {
+          year: "2025",
+          type: "Journal",
+          title: "Designing reliable systems for high-impact scientific applications",
+          detail: "A. Morgan, J. Lee, R. Patel · Journal of Applied Systems · 12(3), 144–158",
+          url: "https://example.com"
+        },
+        {
+          year: "2024",
+          type: "Conference",
+          title: "A cross-disciplinary framework for robust engineering decisions",
+          detail: "International Conference on Systems Engineering · Copenhagen",
+          url: "https://example.com"
+        },
+        {
+          year: "2024",
+          type: "Journal",
+          title: "Measuring progress when the system is the experiment",
+          detail: "A. Morgan, S. Chen · Review of Engineering Practice · 8(2), 51–68",
+          url: "https://example.com"
+        }
+      ],
+
+      news: [
+        {
+          date: "2025 · 06",
+          title: "Selected for the Global Science-to-Scale Fellowship",
+          detail: "A new cohort supporting researchers building responsible, evidence-led ventures.",
+          type: "Recognition",
+          url: "https://example.com"
+        },
+        {
+          date: "2025 · 03",
+          title: "Engineering for uncertainty",
+          detail: "An event at the International Systems Leadership Forum.",
+          type: "Event",
+          url: "https://example.com"
+        },
+        {
+          date: "2024 · 11",
+          title: "New collaboration launches across three research groups",
+          detail: "The project brings together expertise in materials, computation, and deployment.",
+          type: "Research",
+          url: ""
+        }
+      ],
+
+      insights: [
+        {
+          date: "NOTE 01 · 6 MIN READ",
+          title: "A prototype is a question, not an answer",
+          description: "How early engineering work can help test assumptions.",
+          url: "https://example.com"
+        },
+        {
+          date: "NOTE 02 · 8 MIN READ",
+          title: "Working across different fields",
+          description: "Making room for different kinds of expertise while keeping work moving.",
+          url: "https://example.com"
+        },
+        {
+          date: "NOTE 03 · 5 MIN READ",
+          title: "What changes when research meets a real user?",
+          description: "Lessons on moving from research results to useful systems.",
+          url: "https://example.com"
+        }
+      ],
+
+      photos: [
+        {
+          src: "images/travel-mountains.jpg",
+          alt: "Mountain landscape during a trip",
+          caption: "A long weekend in the mountains",
+          location: "Travel · Switzerland"
+        },
+        {
+          src: "images/travel-city.jpg",
+          alt: "Street scene from a city visit",
+          caption: "Wandering between meetings",
+          location: "Travel · Copenhagen"
+        },
+        {
+          src: "images/personal-hiking.jpg",
+          alt: "Hiking trail through a green forest",
+          caption: "Time outdoors",
+          location: "Personal · Pacific Northwest"
+        },
+        {
+          src: "images/personal-family.jpg",
+          alt: "A personal moment with family",
+          caption: "A favorite day off",
+          location: "Personal · Home"
+        },
+        {
+          src: "images/travel-coast.jpg",
+          alt: "Coastline at sunset",
+          caption: "A quiet evening by the water",
+          location: "Travel · Portugal"
+        },
+        {
+          src: "images/personal-workshop.jpg",
+          alt: "A small creative project on a workbench",
+          caption: "Making something by hand",
+          location: "Personal · Weekend project"
+        }
+      ]
+    };
+
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char]));
+
+    function safeURL(value) {
+      try {
+        const url = new URL(value, window.location.href);
+        return ["http:", "https:", "mailto:"].includes(url.protocol) ? url.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function setTextFields() {
+      document.querySelectorAll("[data-field]").forEach(element => {
+        const value = siteData[element.dataset.field];
+        if (value !== undefined) element.textContent = value;
+      });
+
+      const profile = document.getElementById("profilePhoto");
+      profile.src = siteData.profilePhoto.src;
+      profile.alt = siteData.profilePhoto.alt;
+
+      document.title = `${siteData.fullName} — Personal Website`;
+      document.querySelector('meta[name="description"]').content =
+        `${siteData.fullName} — scientist and engineer.`;
+      document.getElementById("year").textContent = new Date().getFullYear();
+    }
+
+    function renderAbout() {
+      document.getElementById("aboutCopy").innerHTML =
+        siteData.about.map(text => `<p>${escapeHTML(text)}</p>`).join("");
+
+      document.getElementById("focusList").innerHTML =
+        siteData.focus.map(item => `<span class="tag">${escapeHTML(item)}</span>`).join("");
+    }
+
+    function renderPublications(filter = "All") {
+      const items = filter === "All"
+        ? siteData.publications
+        : siteData.publications.filter(item => item.type === filter);
+
+      document.getElementById("publications").innerHTML = items.map(item => {
+        const url = safeURL(item.url);
+        const title = url
+          ? `<a class="item-link" href="${url}" target="_blank" rel="noreferrer">${escapeHTML(item.title)} ↗</a>`
+          : escapeHTML(item.title);
+
+        return `
+          <article class="publication">
+            <div class="meta">${escapeHTML(item.year)}</div>
+            <div>
+              <h3 class="item-title">${title}</h3>
+              <p class="item-detail">${escapeHTML(item.detail)}</p>
+            </div>
+            <span class="item-type">${escapeHTML(item.type)}</span>
+          </article>
+        `;
+      }).join("") || `<p class="item-detail">No entries in this category yet.</p>`;
+    }
+
+    function renderFilters() {
+      const categories = ["All", ...new Set(siteData.publications.map(item => item.type))];
+      const container = document.getElementById("filters");
+
+      container.innerHTML = categories.map((category, index) => `
+        <button class="filter-button" type="button" data-filter="${escapeHTML(category)}"
+          aria-pressed="${index === 0}">${escapeHTML(category)}</button>
+      `).join("");
+
+      container.addEventListener("click", event => {
+        const button = event.target.closest("[data-filter]");
+        if (!button) return;
+
+        container.querySelectorAll(".filter-button").forEach(item =>
+          item.setAttribute("aria-pressed", String(item === button))
+        );
+
+        renderPublications(button.dataset.filter);
+      });
+    }
+
+    function renderNews() {
+      document.getElementById("newsList").innerHTML = siteData.news.map(item => {
+        const url = safeURL(item.url);
+        const title = url
+          ? `<a class="item-link" href="${url}" target="_blank" rel="noreferrer">${escapeHTML(item.title)} ↗</a>`
+          : escapeHTML(item.title);
+
+        return `
+          <article class="news-item">
+            <div class="meta">${escapeHTML(item.date)}</div>
+            <div>
+              <h3 class="item-title">${title}</h3>
+              <p class="item-detail">${escapeHTML(item.detail)}</p>
+            </div>
+            <span class="item-type">${escapeHTML(item.type)}</span>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderInsights() {
+      document.getElementById("insightsGrid").innerHTML = siteData.insights.map(item => {
+        const url = safeURL(item.url);
+
+        return `
+          <a class="insight-card" href="${url || "#insights"}"
+            ${url ? 'target="_blank" rel="noreferrer"' : ""}>
+            <div class="meta">${escapeHTML(item.date)}</div>
+            <h3>${escapeHTML(item.title)}</h3>
+            <p>${escapeHTML(item.description)}</p>
+            <span class="read-more">Read more ↗</span>
+          </a>
+        `;
+      }).join("");
+    }
+
+    function renderPhotos() {
+      const gallery = document.getElementById("photoGallery");
+
+      gallery.innerHTML = siteData.photos.map((photo, index) => `
+        <button class="photo-card" type="button" data-photo-index="${index}"
+          aria-label="Open photo: ${escapeHTML(photo.caption)}">
+          <img src="${escapeHTML(photo.src)}" alt="${escapeHTML(photo.alt)}" loading="lazy">
+          <span class="photo-caption">
+            <strong>${escapeHTML(photo.caption)}</strong>
+            <span>${escapeHTML(photo.location)}</span>
+          </span>
+        </button>
+      `).join("");
+
+      const dialog = document.getElementById("photoViewer");
+      const viewerImage = document.getElementById("viewerImage");
+      const viewerCaption = document.getElementById("viewerCaption");
+
+      gallery.addEventListener("click", event => {
+        const card = event.target.closest("[data-photo-index]");
+        if (!card) return;
+
+        const photo = siteData.photos[Number(card.dataset.photoIndex)];
+        viewerImage.src = photo.src;
+        viewerImage.alt = photo.alt;
+        viewerCaption.textContent = `${photo.caption} — ${photo.location}`;
+        dialog.showModal();
+      });
+
+      document.getElementById("closeViewer").addEventListener("click", () => dialog.close());
+
+      dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+      });
+    }
+
+    function renderContactLinks() {
+      document.getElementById("contactLinks").innerHTML =
+        siteData.contactLinks.map(item => {
+          const url = safeURL(item.href);
+          if (!url) return "";
+
+          const external = url.startsWith("mailto:") ? "" : 'target="_blank" rel="noreferrer"';
+
+          return `
+            <a class="social-link" href="${url}" ${external}>
+              ${escapeHTML(item.label)}
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+          `;
+        }).join("");
+    }
+
+    setTextFields();
+    renderAbout();
+    renderFilters();
+    renderPublications();
+    renderNews();
+    renderInsights();
+    renderPhotos();
+    renderContactLinks();
+  </script>
+</body>
+</html>
