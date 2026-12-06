@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a09">
-  <meta name="description" content="Alex Morgan — scientist and engineer.">
+  <meta name="description" content="Alex Morgan — photonics and semiconductor technologist.">
   <title>Alex Morgan — Personal Website</title>
 
   <style>
@@ -23,7 +23,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; scroll-padding-top: 85px; }
 
     body {
@@ -149,7 +148,12 @@
       letter-spacing: -.055em;
     }
 
-    .section-note { max-width: 390px; margin: 0; color: var(--muted); font-size: 13px; }
+    .section-note {
+      max-width: 390px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
 
     .about-grid {
       display: grid;
@@ -191,12 +195,16 @@
     }
 
     .profile-caption span:last-child { color: var(--accent); }
-
     .about-content { max-width: 720px; }
     .about-copy { color: #aeb4ac; font-size: 15px; }
     .about-copy p:first-child { margin-top: 0; }
 
-    .focus-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .focus-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
 
     .tag {
       padding: 8px 10px;
@@ -565,17 +573,18 @@
       },
 
       about: [
-        "I’m a scientist and engineer working on technologies that address practical problems. My work includes research, engineering, and helping develop ideas into useful projects.",
-        "I also work with teams across different fields. My interests include applied science, responsible technology, climate and energy, and building ventures."
+        "I’m curious about and passionate about semiconductor and photonic technologies, and about translating them into practical applications. My experience spans III-V semiconductor devices, heterogeneous integration of photonic devices with silicon, 3D-integrated photonics, and light sources, including laser-based, microLED-based, and superluminescent systems.",
+        "I’ve contributed to research, product development, and commercialization, including as co-founder and former CTO of Vivid Photonics. I enjoy working across disciplines to help promising ideas and projects take shape."
       ],
 
       focus: [
-        "Applied science",
-        "Systems engineering",
-        "Responsible AI",
-        "Climate & energy",
-        "Venture building",
-        "Team leadership"
+        "AI infrastructure",
+        "Co-packaged optics and optical I/O",
+        "Photonic computing",
+        "Advanced sensing (e.g., chip-scale lidar and navigation)",
+        "AI-supported near-eye displays",
+        "Quantum photonics",
+        "High-energy laser systems"
       ],
 
       contactLinks: [
@@ -722,7 +731,7 @@
 
       document.title = `${siteData.fullName} — Personal Website`;
       document.querySelector('meta[name="description"]').content =
-        `${siteData.fullName} — scientist and engineer.`;
+        `${siteData.fullName} — photonics and semiconductor technologist.`;
       document.getElementById("year").textContent = new Date().getFullYear();
     }
 
